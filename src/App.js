@@ -1,25 +1,27 @@
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import SiteLayout from './layouts/SiteLayout';
+import AppRoutes from './routes/AppRoutes';
 import './App.css';
 
-function App() {
+export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('serbiny-theme') || 'light');
+
+  useEffect(() => {
+    localStorage.setItem('serbiny-theme', theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light');
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <div className="app-shell" data-theme={theme}>
+        <SiteLayout theme={theme} onThemeToggle={toggleTheme}>
+          <AppRoutes />
+        </SiteLayout>
+      </div>
+    </BrowserRouter>
   );
 }
-
-export default App;
