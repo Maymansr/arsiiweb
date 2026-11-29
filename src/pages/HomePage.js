@@ -41,17 +41,8 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-art" aria-label="Illustration d'un professionnel prêt à aider">
-            <div className="hero-orbit orbit-one" />
-            <div className="hero-orbit orbit-two" />
-            <div className="hero-sun" />
-            <div className="hero-home">
-              <div className="home-roof" />
-              <div className="home-wall">
-                <div className="home-window" />
-                <div className="home-door" />
-                <div className="home-plant">✿</div>
-              </div>
-            </div>
+            <img className="hero-photo" src="/images/hero-home.jpg" alt="Intérieur lumineux avec salon contemporain" />
+            <div className="hero-photo-frame" />
             <div className="floating-note note-top"><span>✦</span> Un pro, en toute confiance</div>
             <div className="floating-note note-bottom"><span className="note-check">✓</span><span><b>Besoin réglé !</b><small>Simple comme bonjour</small></span></div>
             <span className="art-spark spark-one">✳</span>

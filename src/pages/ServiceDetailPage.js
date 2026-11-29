@@ -19,7 +19,7 @@ export default function ServiceDetailPage() {
       <section className="detail-hero">
         <div className="container detail-hero-inner">
           <Link className="back-link" to="/services">← Tous les services</Link>
-          <span className={`service-icon icon-${service.tone}`} aria-hidden="true">{service.icon}</span>
+          {service.image && <img className="detail-photo" src={`/images/${service.image}`} alt={`Professionnel réalisant un service de ${service.name.toLowerCase()}`} />}
           <div className="eyebrow">{service.group.toUpperCase()}</div>
           <h1>{service.name}</h1>
           <p>{service.longDescription}</p>

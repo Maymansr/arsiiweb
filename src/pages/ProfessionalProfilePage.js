@@ -34,6 +34,9 @@ export default function ProfessionalProfilePage() {
               </div>
             </div>
             <div className="profile-contact">
+              <Link className="button" to={`/customer/bookings?professional=${professional.id}&service=${encodeURIComponent(professional.specialty.split(' · ')[0])}`}>
+                Réserver une intervention <span aria-hidden="true">→</span>
+              </Link>
               <a className="button" href={`tel:${professional.phone.replace(/\s/g, '')}`}>
                 Appeler {professional.firstName} <span aria-hidden="true">↗</span>
               </a>
