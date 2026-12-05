@@ -1,7 +1,9 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 
-export default function RoleLayout({ children, role, theme, onThemeToggle }) {
+export default function RoleLayout({ children, role }) {
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const links = role === 'customer'
     ? [
         ['/customer/home', 'Accueil'],
@@ -15,6 +17,7 @@ export default function RoleLayout({ children, role, theme, onThemeToggle }) {
           ['/professional/dashboard', 'Tableau de bord'],
           ['/professional/availability', 'Disponibilités'],
           ['/professional/bookings', 'Réservations'],
+          ['/professional/calendar', 'Calendrier'],
           ['/professional/earnings', 'Revenus'],
           ['/professional/profile', 'Mon profil'],
         ]
@@ -32,7 +35,7 @@ export default function RoleLayout({ children, role, theme, onThemeToggle }) {
     <div className={`role-shell role-${role}`}>
       <aside className="role-sidebar">
         <Link className="brand role-brand" to="/">
-          <span className="brand-mark">s</span><span>serbiny<span className="brand-dot">.</span></span>
+          <img className="brand-logo" src="/images/serbiny-logo.png" alt="Serbiny - Home Services" />
         </Link>
         <nav aria-label={`Navigation ${role}`}>
           {links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
@@ -42,7 +45,7 @@ export default function RoleLayout({ children, role, theme, onThemeToggle }) {
       <div className="role-main">
         <header className="role-header">
           <span>{role === 'customer' ? 'Mon espace' : role === 'professional' ? 'Espace professionnel' : 'Administration'}</span>
-          <button type="button" className="theme-toggle" onClick={onThemeToggle} aria-label={theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair'}>
+          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair'}>
             {theme === 'light' ? '☾' : '☀'}
           </button>
         </header>

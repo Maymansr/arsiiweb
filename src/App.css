@@ -100,6 +100,13 @@
   letter-spacing: -1.2px;
 }
 
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 58px;
+  object-fit: contain;
+}
+
 .brand-mark {
   display: grid;
   width: 34px;
@@ -156,6 +163,24 @@
 
 .nav-login {
   color: var(--ink) !important;
+}
+
+.header-logout {
+  border: 0;
+  color: var(--terracotta);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.header-logout {
+  border: 0;
+  color: var(--terracotta);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .theme-toggle {
@@ -505,8 +530,9 @@
 }
 
 .note-top {
-  top: 76px;
-  left: 14px;
+  z-index: 4;
+  top: 50px;
+  left: 4px;
   padding: 12px 15px;
 }
 
@@ -516,8 +542,9 @@
 }
 
 .note-bottom {
-  right: 5px;
-  bottom: 37px;
+  z-index: 4;
+  right: -6px;
+  bottom: 18px;
   padding: 11px 14px 11px 10px;
 }
 
@@ -1040,6 +1067,10 @@
 .footer-brand {
   display: inline-flex;
   font-size: 20px;
+}
+
+.footer-brand .brand-logo {
+  height: 48px;
 }
 
 .footer-brand .brand-mark {
@@ -1670,6 +1701,59 @@
   gap: 14px;
 }
 
+.auth-role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.auth-role-picker legend {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.auth-role-picker label {
+  display: flex;
+  min-height: 58px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--page);
+}
+
+.auth-role-picker input {
+  width: 16px;
+  min-height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.auth-role-picker label span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-role-picker small {
+  color: var(--ink-soft);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.auth-error {
+  color: #9e4938;
+  background: color-mix(in srgb, var(--terracotta) 12%, var(--surface));
+}
+
 .button-full {
   width: 100%;
   margin-top: 4px;
@@ -1680,6 +1764,18 @@
   color: var(--ink-soft);
   font-size: 10px;
   text-align: center;
+}
+
+.auth-return {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 10px;
+}
+
+.auth-return a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .auth-switch a {
@@ -1727,27 +1823,28 @@
 .hero-photo {
   position: absolute;
   z-index: 2;
-  top: 15px;
-  right: 20px;
-  width: min(420px, 88%);
+  top: 28px;
+  right: 34px;
+  width: min(360px, 78%);
   height: 360px;
   border: 10px solid var(--surface);
-  border-radius: 52% 48% 46% 54% / 44% 52% 48% 56%;
+  border-radius: 50%;
   box-shadow: var(--shadow);
   object-fit: cover;
-  transform: rotate(2deg);
+  transform: none;
 }
 
 .hero-photo-frame {
   position: absolute;
   z-index: 1;
-  right: 42px;
-  bottom: 18px;
-  width: 390px;
-  height: 350px;
+  right: 18px;
+  bottom: 8px;
+  width: 370px;
+  height: 370px;
   border: 1px solid var(--terracotta);
-  border-radius: 48% 52% 44% 56% / 52% 44% 56% 48%;
-  transform: rotate(-6deg);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--beige) 50%, transparent);
+  transform: rotate(-4deg);
 }
 
 .detail-photo {
@@ -1795,6 +1892,10 @@
 
 .role-brand {
   margin: 0 8px 38px;
+}
+
+.role-brand .brand-logo {
+  height: 54px;
 }
 
 .role-sidebar nav {
@@ -1985,6 +2086,11 @@
   background: var(--surface);
 }
 
+.customer-service-link {
+  display: block;
+  color: inherit;
+}
+
 .customer-service-card img {
   width: 100%;
   height: 130px;
@@ -2006,6 +2112,36 @@
   color: var(--ink-soft);
   font-size: 10px;
   line-height: 1.5;
+}
+
+.customer-service-card > .button {
+  width: calc(100% - 24px);
+  margin: 0 12px 12px;
+}
+
+.customer-service-card a div span + span {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.customer-service-select {
+  display: flex;
+  max-width: 520px;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.customer-service-select select {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--page);
 }
 
 .customer-columns,
@@ -2380,6 +2516,63 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+
+.service-auth-prompt h2 {
+  margin: 8px 0 12px;
+  font-size: 25px;
+}
+
+.service-auth-prompt > p {
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.auth-return-service {
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--surface-green);
+}
+
+.auth-prompt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.customer-booking-widget {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.customer-booking-widget .booking-widget-form {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.booking-widget-estimate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 14px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-green);
+  font-size: 10px;
+}
+
+.booking-widget-estimate span {
+  color: var(--ink-soft);
+}
+
+.booking-widget-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 9px;
+  line-height: 1.5;
 }
 
 .modal-card h2 {
@@ -2974,6 +3167,10 @@
     font-size: 21px;
   }
 
+  .brand-logo {
+    height: 50px;
+  }
+
   .brand-mark {
     width: 31px;
     height: 31px;
@@ -3420,15 +3617,17 @@
   .hero-photo {
     right: 50%;
     width: 350px;
-    height: 300px;
-    transform: translateX(50%) rotate(2deg);
+    height: 350px;
+    border-radius: 50%;
+    transform: translateX(50%);
   }
 
   .hero-photo-frame {
     right: 50%;
     width: 330px;
-    height: 290px;
-    transform: translateX(50%) rotate(-6deg);
+    height: 330px;
+    border-radius: 50%;
+    transform: translateX(50%) rotate(-4deg);
   }
 }
 
@@ -3563,13 +3762,15 @@
   .hero-photo {
     top: 8px;
     width: 310px;
-    height: 285px;
+    height: 310px;
+    border-radius: 50%;
   }
 
   .hero-photo-frame {
     bottom: 35px;
     width: 300px;
-    height: 270px;
+    height: 300px;
+    border-radius: 50%;
   }
 }
 

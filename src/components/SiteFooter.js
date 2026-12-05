@@ -6,7 +6,7 @@ export default function SiteFooter() {
       <div className="container footer-grid">
         <div className="footer-about">
           <Link className="brand footer-brand" to="/">
-            <span className="brand-mark">s</span><span>serbiny<span className="brand-dot">.</span></span>
+            <img className="brand-logo" src="/images/serbiny-logo.png" alt="Serbiny - Home Services" />
           </Link>
           <p>Les bons pros, près de chez vous.<br />Un quotidien plus simple, partout en Tunisie.</p>
         </div>

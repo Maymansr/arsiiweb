@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
@@ -11,7 +11,7 @@ function toKey(date) {
 }
 
 export default function CalendarView({ view, setView, date, setDate, items = {}, itemType = 'appointment', onDayAction }) {
-  const [selectedDay, setSelectedDay] = useState(toKey(date));
+  const selectedDay = toKey(date);
   const year = date.getFullYear();
   const month = date.getMonth();
 
@@ -51,7 +51,6 @@ export default function CalendarView({ view, setView, date, setDate, items = {},
       : `${dayNames[(date.getDay() + 6) % 7]} ${date.getDate()} ${monthNames[month]} ${year}`;
 
   function selectDay(day) {
-    setSelectedDay(toKey(day));
     setDate(day);
   }
 
@@ -63,7 +62,7 @@ export default function CalendarView({ view, setView, date, setDate, items = {},
         <button type="button" className="calendar-nav" onClick={() => shiftDate(-1)} aria-label="Période précédente">←</button>
         <strong>{title}</strong>
         <button type="button" className="calendar-nav" onClick={() => shiftDate(1)} aria-label="Période suivante">→</button>
-        <button type="button" className="calendar-today" onClick={() => setDate(new Date(2026, 10, 29))}>Aujourd’hui</button>
+        <button type="button" className="calendar-today" onClick={() => setDate(new Date())}>Aujourd’hui</button>
         <div className="calendar-views" aria-label="Type de vue calendrier">
           {['day', 'week', 'month'].map((option) => (
             <button type="button" key={option} className={view === option ? 'active' : ''} onClick={() => setView(option)}>

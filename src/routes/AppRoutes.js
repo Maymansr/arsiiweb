@@ -19,16 +19,18 @@ import CustomerProfessionalsPage from '../pages/customer/CustomerProfessionalsPa
 import ProfessionalDashboardPage from '../pages/professional/ProfessionalDashboardPage';
 import ProfessionalAvailabilityPage from '../pages/professional/ProfessionalAvailabilityPage';
 import ProfessionalBookingsPage from '../pages/professional/ProfessionalBookingsPage';
+import ProfessionalCalendarPage from '../pages/professional/ProfessionalCalendarPage';
 import ProfessionalEarningsPage from '../pages/professional/ProfessionalEarningsPage';
 import ProfessionalAccountProfilePage from '../pages/professional/ProfessionalProfilePage';
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage';
 import AdminRequestsPage from '../pages/admin/AdminRequestsPage';
 import AdminManagementPage from '../pages/admin/AdminManagementPage';
+import ProtectedRoute from '../components/ProtectedRoute';
 
-export default function AppRoutes({ theme, onThemeToggle }) {
+export default function AppRoutes() {
   return (
     <Routes>
-      <Route element={<SiteLayout theme={theme} onThemeToggle={onThemeToggle} />}>
+      <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/:id" element={<ServiceDetailPage />} />
@@ -40,10 +42,10 @@ export default function AppRoutes({ theme, onThemeToggle }) {
         <Route path="/register" element={<RegisterPage />} />
       </Route>
 
-      <Route path="/customer/*" element={<RoleLayout role="customer" theme={theme} onThemeToggle={onThemeToggle}><CustomerRoutes /></RoleLayout>} />
-      <Route path="/professional/*" element={<RoleLayout role="professional" theme={theme} onThemeToggle={onThemeToggle}><ProfessionalRoutes /></RoleLayout>} />
-      <Route path="/admin/*" element={<RoleLayout role="admin" theme={theme} onThemeToggle={onThemeToggle}><AdminRoutes /></RoleLayout>} />
-      <Route path="*" element={<SiteLayout theme={theme} onThemeToggle={onThemeToggle}><NotFoundPage /></SiteLayout>} />
+      <Route path="/customer/*" element={<ProtectedRoute roles={['customer']}><RoleLayout role="customer"><CustomerRoutes /></RoleLayout></ProtectedRoute>} />
+      <Route path="/professional/*" element={<ProtectedRoute roles={['professional']}><RoleLayout role="professional"><ProfessionalRoutes /></RoleLayout></ProtectedRoute>} />
+      <Route path="/admin/*" element={<ProtectedRoute roles={['admin']}><RoleLayout role="admin"><AdminRoutes /></RoleLayout></ProtectedRoute>} />
+      <Route path="*" element={<SiteLayout><NotFoundPage /></SiteLayout>} />
     </Routes>
   );
 }
@@ -51,11 +53,11 @@ export default function AppRoutes({ theme, onThemeToggle }) {
 function CustomerRoutes() {
   return (
     <Routes>
-      <Route path="/customer/home" element={<CustomerHomePage />} />
-      <Route path="/customer/bookings" element={<CustomerBookingsPage />} />
-      <Route path="/customer/calendar" element={<CustomerCalendarPage />} />
-      <Route path="/customer/my-home" element={<CustomerMyHomePage />} />
-      <Route path="/customer/professionals" element={<CustomerProfessionalsPage />} />
+      <Route path="home" element={<CustomerHomePage />} />
+      <Route path="bookings" element={<CustomerBookingsPage />} />
+      <Route path="calendar" element={<CustomerCalendarPage />} />
+      <Route path="my-home" element={<CustomerMyHomePage />} />
+      <Route path="professionals" element={<CustomerProfessionalsPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
@@ -64,11 +66,12 @@ function CustomerRoutes() {
 function ProfessionalRoutes() {
   return (
     <Routes>
-      <Route path="/professional/dashboard" element={<ProfessionalDashboardPage />} />
-      <Route path="/professional/availability" element={<ProfessionalAvailabilityPage />} />
-      <Route path="/professional/bookings" element={<ProfessionalBookingsPage />} />
-      <Route path="/professional/earnings" element={<ProfessionalEarningsPage />} />
-      <Route path="/professional/profile" element={<ProfessionalAccountProfilePage />} />
+      <Route path="dashboard" element={<ProfessionalDashboardPage />} />
+      <Route path="availability" element={<ProfessionalAvailabilityPage />} />
+      <Route path="bookings" element={<ProfessionalBookingsPage />} />
+      <Route path="calendar" element={<ProfessionalCalendarPage />} />
+      <Route path="earnings" element={<ProfessionalEarningsPage />} />
+      <Route path="profile" element={<ProfessionalAccountProfilePage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

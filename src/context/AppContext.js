@@ -3,9 +3,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const AppContext = createContext(null);
 
 const defaultAppointments = [
-  { id: 'rdv-1', title: 'Entretien climatisation', professional: 'Nour Bouzid', service: 'Climatisation', date: '2026-11-30', time: '09:30', address: 'Les Jardins, Tunis', status: 'Confirmé', recurring: true },
-  { id: 'rdv-2', title: 'Nettoyage du salon', professional: 'Amira Trabelsi', service: 'Nettoyage', date: '2026-12-03', time: '14:00', address: 'La Marsa, Tunis', status: 'Confirmé', recurring: false },
-  { id: 'rdv-3', title: 'Réparation plomberie', professional: 'Karim Ben Salem', service: 'Plomberie', date: '2026-12-07', time: '10:00', address: 'Les Berges du Lac, Tunis', status: 'À confirmer', recurring: false },
+  { id: 'rdv-1', title: 'Entretien climatisation', professional: 'Nour Bouzid', service: 'Climatisation', date: '2026-11-30', time: '09:30', address: 'Les Jardins, Tunis', estimatedPrice: 100, estimatedDuration: '2 h', status: 'Confirmé', recurring: true },
+  { id: 'rdv-2', title: 'Nettoyage du salon', professional: 'Amira Trabelsi', service: 'Nettoyage', date: '2026-12-03', time: '14:00', address: 'La Marsa, Tunis', estimatedPrice: 60, estimatedDuration: '2 h', status: 'Confirmé', recurring: false },
+  { id: 'rdv-3', title: 'Réparation plomberie', professional: 'Karim Ben Salem', service: 'Plomberie', date: '2026-12-07', time: '10:00', address: 'Les Berges du Lac, Tunis', estimatedPrice: 80, estimatedDuration: '1 h', status: 'À confirmer', recurring: false },
 ];
 
 const defaultAvailability = {
@@ -39,10 +39,11 @@ export function AppProvider({ children }) {
   useEffect(() => localStorage.setItem('serbiny-requests', JSON.stringify(requests)), [requests]);
   useEffect(() => localStorage.setItem('serbiny-professional-status', JSON.stringify(professionals)), [professionals]);
 
-  function createAppointment(service, professional, date, time) {
+  function createAppointment(service, professional, date, time, details = {}) {
     setAppointments((current) => [...current, {
       id: `rdv-${Date.now()}`, title: `Intervention ${service}`, professional: professional?.name || 'À confirmer',
-      service, date, time, address: 'Tunis', status: 'Confirmé', recurring: false,
+      service, date, time, address: details.address || 'Tunis', estimatedPrice: details.estimatedPrice,
+      estimatedDuration: details.estimatedDuration, status: 'Confirmé', recurring: false,
     }]);
   }
 

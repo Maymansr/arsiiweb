@@ -1,9 +1,24 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { professionals, services } from '../../data';
 import { useApp } from '../../context/AppContext';
+import CustomerBookingWidget from '../../components/CustomerBookingWidget';
+
+function localDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export default function CustomerHomePage() {
   const { appointments } = useApp();
+  const [selectedService, setSelectedService] = useState(null);
+  const upcomingAppointments = appointments
+    .filter((appointment) => appointment.date >= localDateKey(new Date()))
+    .sort((first, second) => `${first.date} ${first.time}`.localeCompare(`${second.date} ${second.time}`))
+    .slice(0, 3);
+
   return (
     <div className="role-page customer-home">
       <section className="customer-welcome">
@@ -19,20 +34,23 @@ export default function CustomerHomePage() {
         <div className="role-section-heading"><div><span>Vos besoins</span><h2>Services pour la maison</h2></div><Link to="/services">Tous les services →</Link></div>
         <div className="customer-service-grid">
           {services.slice(0, 6).map((service) => (
-            <Link key={service.id} to={`/services/${service.id}`} className="customer-service-card">
-              <img src={`/images/${service.image}`} alt={`${service.name} à domicile`} />
-              <div><b>{service.name}</b><span>{service.description}</span></div>
-            </Link>
+            <article key={service.id} className="customer-service-card">
+              <Link to={`/services/${service.id}`} className="customer-service-link">
+                <img src={`/images/${service.image}`} alt={`${service.name} à domicile`} />
+                <div><b>{service.name}</b><span>{service.description}</span><span>À partir de {service.startingPrice} TND · {service.estimatedDuration}</span></div>
+              </Link>
+              <button type="button" className="button" onClick={() => setSelectedService(service)}>Réserver {service.name}</button>
+            </article>
           ))}
         </div>
       </section>
       <div className="customer-columns">
         <section className="role-section">
           <div className="role-section-heading"><div><span>À venir</span><h2>Prochains rendez-vous</h2></div><Link to="/customer/calendar">Voir le calendrier</Link></div>
-          {appointments.slice(0, 3).map((item) => (
+          {upcomingAppointments.map((item) => (
             <Link className="appointment-row" to="/customer/calendar" key={item.id}>
-              <time><b>{item.date.slice(-2)}</b><span>DÉC</span></time>
-              <div><b>{item.title}</b><span>{item.professional} · {item.time}</span></div>
+              <time><b>{item.date.slice(-2)}</b><span>{new Date(`${item.date}T12:00:00`).toLocaleDateString('fr-FR', { month: 'short' }).toUpperCase()}</span></time>
+              <div><b>{item.title}</b><span>{item.professional} · {item.time} · {item.estimatedPrice == null ? 'Prix à confirmer' : `À partir de ${item.estimatedPrice} TND`}</span></div>
               <span className="status-pill">{item.status}</span>
             </Link>
           ))}
@@ -47,6 +65,13 @@ export default function CustomerHomePage() {
           ))}
         </section>
       </div>
+      {selectedService && (
+        <CustomerBookingWidget
+          key={selectedService.id}
+          service={selectedService}
+          onClose={() => setSelectedService(null)}
+        />
+      )}
     </div>
   );
 }

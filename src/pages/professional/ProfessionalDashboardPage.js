@@ -1,20 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-
-const periods = {
-  week: { earned: 860, target: 1200, bookings: 18, rating: 4.9, streak: 12, families: 31, activity: [3, 5, 4, 7, 6, 2, 1] },
-  month: { earned: 3420, target: 4500, bookings: 64, rating: 4.8, streak: 12, families: 58, activity: [12, 18, 15, 19] },
-  year: { earned: 28450, target: 36000, bookings: 482, rating: 4.9, streak: 12, families: 220, activity: [38, 44, 49, 46, 53, 58] },
-};
+import { professionalPeriods } from '../../data/professionalStats';
 
 export default function ProfessionalDashboardPage() {
   const [period, setPeriod] = useState('week');
-  const stats = periods[period];
+  const stats = professionalPeriods[period];
   const { appointments } = useApp();
   return (
     <div className="role-page pro-dashboard">
-      <div className="role-page-heading"><div><span>Bonjour Karim</span><h1>Votre activité</h1></div><div className="period-selector">{Object.keys(periods).map((item) => <button type="button" key={item} className={period === item ? 'active' : ''} onClick={() => setPeriod(item)}>{item === 'week' ? 'Semaine' : item === 'month' ? 'Mois' : 'Année'}</button>)}</div></div>
+      <div className="role-page-heading"><div><span>Bonjour Karim</span><h1>Votre activité</h1></div><div className="period-selector">{Object.keys(professionalPeriods).map((item) => <button type="button" key={item} className={period === item ? 'active' : ''} onClick={() => setPeriod(item)}>{item === 'week' ? 'Semaine' : item === 'month' ? 'Mois' : 'Année'}</button>)}</div></div>
       <section className="earnings-card">
         <div><span>Objectif de revenus</span><strong>{stats.earned.toLocaleString('fr-TN')} TND</strong><small>sur {stats.target.toLocaleString('fr-TN')} TND</small></div>
         <div className="progress-track"><span style={{ width: `${Math.min(100, stats.earned / stats.target * 100)}%` }} /></div>

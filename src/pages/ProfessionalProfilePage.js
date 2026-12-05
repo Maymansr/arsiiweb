@@ -1,10 +1,16 @@
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import NotFoundContent from '../components/NotFoundContent';
+import ServiceAuthPrompt from '../components/ServiceAuthPrompt';
+import { useAuth } from '../context/AuthContext';
 import { professionals, services } from '../data';
 
 export default function ProfessionalProfilePage() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { currentUser, isAuthenticated } = useAuth();
+  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
   const professional = professionals.find((person) => person.id === id);
 
   if (!professional) return <NotFoundContent />;
@@ -12,6 +18,20 @@ export default function ProfessionalProfilePage() {
   const offeredServices = services.filter((service) => (
     service.related.some((skill) => professional.skills.includes(skill))
   ));
+
+  const requestedService = professional.specialty.split(' · ')[0];
+
+  function handleBooking() {
+    if (!isAuthenticated) {
+      setShowAuthPrompt(true);
+      return;
+    }
+    if (currentUser.role === 'professional') {
+      setShowAuthPrompt(true);
+      return;
+    }
+    navigate(`/customer/bookings?professional=${professional.id}&service=${encodeURIComponent(requestedService)}`);
+  }
 
   return (
     <>
@@ -34,9 +54,9 @@ export default function ProfessionalProfilePage() {
               </div>
             </div>
             <div className="profile-contact">
-              <Link className="button" to={`/customer/bookings?professional=${professional.id}&service=${encodeURIComponent(professional.specialty.split(' · ')[0])}`}>
+              <button className="button" type="button" onClick={handleBooking}>
                 Réserver une intervention <span aria-hidden="true">→</span>
-              </Link>
+              </button>
               <a className="button" href={`tel:${professional.phone.replace(/\s/g, '')}`}>
                 Appeler {professional.firstName} <span aria-hidden="true">↗</span>
               </a>
@@ -45,6 +65,14 @@ export default function ProfessionalProfilePage() {
           </div>
         </div>
       </section>
+      {showAuthPrompt && (
+        <ServiceAuthPrompt
+          serviceName={requestedService}
+          returnTo={`/professionals/${professional.id}`}
+          professionalRestricted={isAuthenticated && currentUser.role === 'professional'}
+          onClose={() => setShowAuthPrompt(false)}
+        />
+      )}
       <section className="section">
         <div className="container profile-content">
           <div>

@@ -1,11 +1,17 @@
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import NotFoundContent from '../components/NotFoundContent';
 import ProfessionalCard from '../components/ProfessionalCard';
 import SectionHeading from '../components/SectionHeading';
+import ServiceAuthPrompt from '../components/ServiceAuthPrompt';
+import { useAuth } from '../context/AuthContext';
 import { professionals, services } from '../data';
 
 export default function ServiceDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { currentUser, isAuthenticated } = useAuth();
+  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
   const service = services.find((item) => item.id === id);
 
   if (!service) return <NotFoundContent />;
@@ -13,6 +19,18 @@ export default function ServiceDetailPage() {
   const relatedProfessionals = professionals.filter((person) => (
     person.skills.some((skill) => service.related.includes(skill))
   ));
+
+  function handleRequestService() {
+    if (!isAuthenticated) {
+      setShowAuthPrompt(true);
+      return;
+    }
+    if (currentUser.role === 'professional') {
+      setShowAuthPrompt(true);
+      return;
+    }
+    navigate(`/customer/bookings?service=${encodeURIComponent(service.name)}`);
+  }
 
   return (
     <>
@@ -23,11 +41,19 @@ export default function ServiceDetailPage() {
           <div className="eyebrow">{service.group.toUpperCase()}</div>
           <h1>{service.name}</h1>
           <p>{service.longDescription}</p>
-          <Link className="button" to={`/professionals?q=${encodeURIComponent(service.name)}`}>
+          <button className="button" type="button" onClick={handleRequestService}>
             Trouver un professionnel <span aria-hidden="true">→</span>
-          </Link>
+          </button>
         </div>
       </section>
+      {showAuthPrompt && (
+        <ServiceAuthPrompt
+          serviceName={service.name}
+          returnTo={`/services/${service.id}`}
+          professionalRestricted={isAuthenticated && currentUser.role === 'professional'}
+          onClose={() => setShowAuthPrompt(false)}
+        />
+      )}
       <section className="section">
         <div className="container">
           <SectionHeading
